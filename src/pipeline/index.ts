@@ -1,6 +1,6 @@
 import type { CallModel } from '../model.ts';
 import { extractWithRepair } from './extract.ts';
-import { groundFields, summarizeEvidence } from './ground.ts';
+import { groundFields, groundItems, summarizeEvidence } from './ground.ts';
 import { parsePages } from './parse.ts';
 import { type Log, runStage } from './steps.ts';
 
@@ -23,5 +23,13 @@ export async function runPipeline(pdf: Uint8Array, prompt: string, callModel: Ca
     describe: summarizeEvidence,
   });
 
-  return { ...extraction, fields };
+  const items = await runStage(log, {
+    name: 'ground-items',
+    failStatus: 500,
+    run: () => groundItems(extraction.items, pages),
+    describe: (list) => ({ items: list.length }),
+  });
+  
+  return { ...extraction, fields, items };
+
 }

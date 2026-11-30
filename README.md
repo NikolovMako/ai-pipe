@@ -8,7 +8,7 @@ Requires Node 22+ and a Gemini API key.
 4. Upload a PDF, 15 MB max (PowerShell or CMD):
 
 ```powershell
-curl.exe -F "file=@C:\path\to\cv.pdf" http://localhost:3000/extract
+curl.exe -F "file=@C:\path\to\file.pdf" http://localhost:3000/extract
 ```
 
 Add `-F "prompt=..."` to override the default prompt.
